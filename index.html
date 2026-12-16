@@ -254,6 +254,9 @@
   .cost-table td .sub{display:block;font-size:.72rem;color:#9aa7b4;font-weight:400;font-family:'Plus Jakarta Sans';margin-top:2px}
   .cost-setup{margin-top:16px;background:rgba(201,168,105,.08);border:1px solid rgba(201,168,105,.22);border-radius:14px;padding:14px 16px;font-size:.9rem;color:var(--ink-soft)}
   .cost-setup b{color:var(--gold-lt)}
+  /* value flash when a result changes */
+  @keyframes valflash{0%{color:#fff;text-shadow:0 0 12px rgba(230,212,166,.8)}100%{text-shadow:0 0 0 rgba(230,212,166,0)}}
+  .flash{animation:valflash .5s ease-out}
 
   /* TERRITORY MAP */
   .map-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
@@ -767,8 +770,9 @@
   }
 
   function pbText(r){return (r.payback===null||r.avgMo<=0)?'12 mo+':((r.payback<1?'<1':r.payback.toFixed(1))+' mo');}
+  function setT(id,txt){var e=document.getElementById(id);if(!e)return;if(e.textContent!==txt){e.textContent=txt;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');}}
   function render(){
-    for(var k in STEP){var e=document.getElementById('v_'+k);if(e)e.textContent=V[k];}
+    for(var k in STEP){setT('v_'+k,''+V[k]);}
     document.getElementById('chart_growth').textContent='+'+V.growth+'%/mo';
     document.querySelectorAll('.stepper').forEach(function(st){
       var k=st.getAttribute('data-k'),c=STEP[k];
@@ -777,14 +781,14 @@
     });
     var r=compute();
     var pb=pbText(r), mg=Math.round(r.margin1)+'%';
-    document.getElementById('k_profit').textContent=inr(r.avgMo);
-    document.getElementById('k_rev').textContent=inr(r.rev1);
-    document.getElementById('k_margin').textContent=mg;
-    document.getElementById('k_year').textContent=inr(r.yearProfit);
-    document.getElementById('k_payback').textContent=pb;
-    document.getElementById('lb_profit').textContent=short(r.avgMo);
-    document.getElementById('lb_payback').textContent=pb;
-    document.getElementById('lb_margin').textContent=mg;
+    setT('k_profit',inr(r.avgMo));
+    setT('k_rev',inr(r.rev1));
+    setT('k_margin',mg);
+    setT('k_year',inr(r.yearProfit));
+    setT('k_payback',pb);
+    setT('lb_profit',short(r.avgMo));
+    setT('lb_payback',pb);
+    setT('lb_margin',mg);
     drawChart(r);
     var b=r.breakdown;
     var rows=[
