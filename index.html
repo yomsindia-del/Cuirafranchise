@@ -44,16 +44,13 @@
   @media(max-width:780px){.gallery{grid-template-columns:1fr 1fr;gap:10px;padding-bottom:28px}}
   .ba{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);background:#0b1a29;border:1px solid var(--line)}
   .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .ba .bef{animation:baWipe 7s ease-in-out infinite;animation-delay:var(--d,0s)}
-  .ba .bar{position:absolute;top:0;bottom:0;width:2px;background:var(--gold-lt);box-shadow:0 0 10px rgba(230,212,166,.9);animation:baBar 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+  .ba .bef{will-change:clip-path}
+  .ba .bar{position:absolute;top:0;bottom:0;left:100%;width:2px;background:var(--gold-lt);box-shadow:0 0 10px rgba(230,212,166,.9)}
   .ba .bar::after{content:"";position:absolute;top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--gold-lt);box-shadow:0 2px 8px rgba(0,0,0,.5)}
-  @keyframes baWipe{0%,12%{clip-path:inset(0 0 0 0)}48%,62%{clip-path:inset(0 100% 0 0)}98%,100%{clip-path:inset(0 0 0 0)}}
-  @keyframes baBar{0%,12%{left:100%}48%,62%{left:0%}98%,100%{left:100%}}
   .ba .tag{position:absolute;bottom:8px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(6,18,31,.78);color:var(--gold-lt);border:1px solid rgba(201,168,105,.4)}
   .ba .tag.l{left:8px}.ba .tag.r{right:8px}
   .ba .cap{position:absolute;top:8px;left:8px;font-size:.66rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(6,18,31,.78);color:#fff}
   @media(max-width:600px){.ba .tag{font-size:.52rem;padding:3px 7px;bottom:6px}.ba .tag.l{left:6px}.ba .tag.r{right:6px}.ba .cap{font-size:.56rem;padding:3px 7px;top:6px;left:6px}.ba .bar::after{width:16px;height:16px;margin:-8px 0 0 -8px}}
-  @media(prefers-reduced-motion:reduce){.ba .bef{animation:none;clip-path:inset(0 50% 0 0)}.ba .bar{animation:none;left:50%}}
   .hero-pic{min-height:170px;margin-bottom:18px;background-image:url("img/workbench.webp"),linear-gradient(135deg,#2E6CA4,#A9C6DE)}
   .wide-photo{min-height:260px;margin:4px 0 32px;background-image:url("img/studio.webp"),linear-gradient(135deg,#13283B,#2E6CA4)}
 
@@ -886,6 +883,31 @@
       try{document.getElementById('f_name').focus({preventScroll:true});}catch(e){}
       setTimeout(function(){area.style.boxShadow='none';},1400); },620);
   });
+
+  /* ---- BEFORE/AFTER AUTO WIPE (always plays; runs only while visible) ---- */
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('.ba')),PERIOD=7000,vis=new Set(),raf=null;
+    var off=[0,1700,3400,5100];
+    function ease(x){return x*x*(3-2*x);}
+    function pos(ph){ /* % of the BEFORE image still showing (100 = all before) */
+      if(ph<.12)return 100; if(ph<.48)return 100-ease((ph-.12)/.36)*100;
+      if(ph<.62)return 0; if(ph<.98)return ease((ph-.62)/.36)*100; return 100;
+    }
+    function frame(now){
+      vis.forEach(function(c){
+        var i=cards.indexOf(c),ph=(((now+off[i%4])%PERIOD)/PERIOD),p=pos(ph);
+        var cp='inset(0 '+(100-p).toFixed(2)+'% 0 0)';
+        var b=c.querySelector('.bef');b.style.clipPath=cp;b.style.webkitClipPath=cp;
+        c.querySelector('.bar').style.left=p.toFixed(2)+'%';
+      });
+      raf=vis.size?requestAnimationFrame(frame):null;
+    }
+    var ob=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target);});
+      if(vis.size&&!raf)raf=requestAnimationFrame(frame);
+    },{threshold:.15});
+    cards.forEach(function(c){ob.observe(c);});
+  })();
 
   /* ---- FORM -> WHATSAPP ---- */
   document.getElementById('applyForm').addEventListener('submit',function(e){
