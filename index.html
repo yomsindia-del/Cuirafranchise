@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cuira Franchise — Own the Craft of Care in Delhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* extreme dark-blue surfaces (names kept for reuse) */
+    --beige:#06121F; --beige-2:#0E2434; --paper:#122B3F;
+    --ink:#EFE3C8; --ink-soft:#9DB0C0;
+    --blue:#2E6CA4; --blue-dk:#1F4E79; --blue-dpr:#081625; --blue-lt:#6FA3C7; --sky:#A9C6DE;
+    --gold:#C9A869; --gold-lt:#E6D4A6; --gold-dk:#A98640;
+    --sand:#D9C7A1; --sand-dk:#B89B5F; --green:#5BA17E;
+    --line:#23405A;
+    --shadow:28px 28px 60px rgba(0,0,0,.45);
+    --shadow-sm:0 10px 30px rgba(0,0,0,.34);
+    --r:22px; --r-lg:30px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--beige);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;line-height:1.05;letter-spacing:-.01em;font-weight:600}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt);background:rgba(201,168,105,.12);border:1px solid rgba(201,168,105,.34);padding:7px 14px;border-radius:999px}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:1rem;padding:15px 26px;border-radius:999px;cursor:pointer;border:none;transition:.22s;font-family:inherit}
+  .btn-primary{background:linear-gradient(135deg,var(--gold-lt),var(--gold));color:#07131F;box-shadow:0 12px 26px rgba(201,168,105,.3)}
+  .btn-primary:hover{background:linear-gradient(135deg,#f0e0b4,var(--gold-dk));transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--gold-lt);border:1.5px solid rgba(201,168,105,.45)}
+  .btn-ghost:hover{border-color:var(--gold);color:#fff;transform:translateY(-2px)}
+  .btn-lg{padding:18px 34px;font-size:1.08rem}
+
+  /* PHOTOS */
+  .photo{background-size:cover;background-position:center;border-radius:20px;box-shadow:var(--shadow-sm)}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:6px 0 44px}
+  @media(max-width:780px){.gallery{grid-template-columns:1fr 1fr}}
+  .gallery .photo{min-height:220px}
+  .p1{background-image:url("img/sneaker.webp"),linear-gradient(135deg,#2E6CA4,#A9C6DE)}
+  .p2{background-image:url("img/handbag.webp"),linear-gradient(135deg,#1F4E79,#D9C7A1)}
+  .p3{background-image:url("img/bench.webp"),linear-gradient(135deg,#6FA3C7,#EADFC9)}
+  .p4{background-image:url("img/car.webp"),linear-gradient(135deg,#13283B,#2E6CA4)}
+  .hero-pic{min-height:170px;margin-bottom:18px;background-image:url("img/workbench.webp"),linear-gradient(135deg,#2E6CA4,#A9C6DE)}
+  .wide-photo{min-height:260px;margin:4px 0 32px;background-image:url("img/studio.webp"),linear-gradient(135deg,#13283B,#2E6CA4)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(6,18,31,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  section[id],header[id]{scroll-margin-top:88px}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem}
+  .logo .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue-dk),var(--blue));color:#fff;font-size:1.2rem;font-weight:700;box-shadow:0 6px 14px rgba(46,108,164,.35)}
+  .logo .mark img{width:74%;height:74%;object-fit:contain;display:block}
+  .logo small{font-family:'Plus Jakarta Sans';font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-top:-4px;font-weight:700}
+  .nav-links{display:flex;gap:26px;align-items:center;font-weight:600;font-size:.92rem}
+  .nav-links a{color:var(--ink-soft);transition:.2s}
+  .nav-links a:hover{color:var(--gold-lt)}
+  @media(max-width:960px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;padding:72px 0 40px;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(10px);opacity:.55;z-index:0}
+  .b1{width:460px;height:460px;background:radial-gradient(circle,rgba(46,108,164,.45),transparent 68%);top:-130px;right:-90px}
+  .b2{width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,105,.30),transparent 68%);bottom:-150px;left:-130px}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  @media(max-width:920px){.hero-in{grid-template-columns:1fr;gap:30px}}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:18px 0}
+  .hero h1 em{font-style:italic;color:var(--gold-lt)}
+  .hero p.lead{font-size:1.18rem;color:var(--ink-soft);max-width:540px}
+  .hero-cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px;max-width:460px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-sm)}
+  .chip b{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--gold-lt)}
+  .chip span{font-size:.82rem;color:var(--ink-soft);font-weight:600}
+  .hero-card{background:var(--paper);border-radius:var(--r-lg);padding:30px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative}
+  .hero-card h3{font-size:1.3rem;margin-bottom:4px}
+  .hero-card .sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:18px}
+  .mini{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px dashed var(--line)}
+  .mini:first-of-type{border-top:none}
+  .mini .ic{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:1.2rem;background:var(--beige-2)}
+  .mini b{font-size:.98rem}
+  .mini p{font-size:.84rem;color:var(--ink-soft);line-height:1.4}
+
+  /* SECTIONS */
+  section{padding:70px 0;position:relative}
+  .sec-head{max-width:740px;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(2rem,4.2vw,3rem);margin:14px 0}
+  .sec-head p{font-size:1.1rem;color:var(--ink-soft)}
+  .band{background:var(--beige-2)}
+  .band-ink{background:var(--blue-dpr);color:#e7eef5}
+  .band-ink .sec-head p{color:#a9bccd}
+  .band-ink .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--sky)}
+
+  /* STAT GRID */
+  .mkt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:980px){.mkt-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.mkt-grid{grid-template-columns:1fr}}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-sm);transition:.25s}
+  .stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .stat .big{font-family:'Fraunces',serif;font-size:2.3rem;color:var(--gold-lt);line-height:1}
+  .stat .lbl{font-weight:700;margin-top:8px;font-size:.98rem}
+  .stat .desc{font-size:.84rem;color:var(--ink-soft);margin-top:6px}
+  .stat .src{font-size:.7rem;color:#9aa7b4;margin-top:10px;font-weight:600}
+
+  .trend-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+  @media(max-width:780px){.trend-grid{grid-template-columns:1fr}}
+  .trend{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm)}
+  .trend h4{font-size:1.2rem;margin-bottom:6px;display:flex;gap:9px;align-items:center}
+  .trend ul{list-style:none;margin-top:12px}
+  .trend li{padding:9px 0 9px 26px;position:relative;font-size:.95rem;color:var(--ink-soft);border-top:1px dashed var(--line)}
+  .trend li:first-child{border-top:none}
+  .trend li::before{content:"";position:absolute;left:4px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  .trend li b{color:var(--ink)}
+
+  /* FEST */
+  .fest{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);margin-top:26px;background:var(--blue-dpr);color:#e7eef5}
+  @media(max-width:760px){.fest{grid-template-columns:1fr}}
+  .fest .fp{background-image:url("img/sneaker.webp");background-size:cover;background-position:center;min-height:240px}
+  .fest .ft{padding:34px}
+  .fest .ft h3{color:#fff;font-size:1.7rem;margin:10px 0}
+  .fest .ft p{color:#a9bccd;font-size:.98rem}
+  .fest .festnums{display:flex;gap:26px;margin-top:20px;flex-wrap:wrap}
+  .fest .festnums b{font-family:'Fraunces',serif;font-size:1.8rem;color:var(--sky);display:block;line-height:1}
+  .fest .festnums span{font-size:.78rem;color:#a9bccd}
+
+  /* FEATURES */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:880px){.feat-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+  .feat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm);transition:.25s}
+  .feat:hover{transform:translateY(-4px)}
+  .feat .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(135deg,rgba(201,168,105,.22),rgba(201,168,105,.08));border:1px solid rgba(201,168,105,.25);margin-bottom:14px}
+  .feat h4{font-size:1.18rem;margin-bottom:6px}
+  .feat p{font-size:.92rem;color:var(--ink-soft)}
+
+  .ops-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:880px){.ops-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.ops-grid{grid-template-columns:1fr}}
+  .ops{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px}
+  .ops .ic{font-size:1.5rem;flex:none}
+  .ops b{display:block;margin-bottom:3px}
+  .ops p{font-size:.88rem;color:#a9bccd}
+
+  /* WHY NOW */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.why-grid{grid-template-columns:1fr}}
+  .why{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm)}
+  .why .num{font-family:'Fraunces',serif;font-size:1.1rem;color:#fff;background:var(--blue);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px}
+  .why h4{font-size:1.15rem;margin-bottom:6px}
+  .why p{font-size:.92rem;color:var(--ink-soft)}
+
+  /* ALERT */
+  .alert{display:flex;gap:14px;align-items:flex-start;background:rgba(201,168,105,.1);border:1px solid rgba(201,168,105,.3);border-left:5px solid var(--gold);border-radius:16px;padding:16px 20px;margin-bottom:26px;box-shadow:var(--shadow-sm)}
+  .alert .ai{font-size:1.3rem;line-height:1.3}
+  .alert p{font-size:.92rem;color:var(--ink-soft)}
+  .alert p b{color:var(--ink)}
+
+  /* CALCULATOR */
+  .calc{display:grid;grid-template-columns:420px 1fr;gap:22px;align-items:start}
+  @media(max-width:960px){.calc{grid-template-columns:1fr}}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow)}
+  .panel h3{font-size:1.2rem;margin-bottom:2px}
+  .panel .ph{color:var(--ink-soft);font-size:.84rem;margin-bottom:14px}
+  .inputs-scroll{max-height:560px;overflow-y:auto;padding-right:10px;margin-right:-6px}
+  .inputs-scroll::-webkit-scrollbar{width:8px}
+  .inputs-scroll::-webkit-scrollbar-thumb{background:var(--beige-2);border-radius:999px}
+  .fg-title{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:14px 0 8px}
+  .ctrl{margin-bottom:12px}
+  .ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:.86rem;margin-bottom:5px}
+  .ctrl label .val{font-family:'Fraunces',serif;color:var(--gold-lt);font-size:1rem;font-weight:600}
+  .ctrl label .rate{font-size:.7rem;color:#9aa7b4;font-weight:700}
+  input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold) var(--p,40%),#1b3347 var(--p,40%));outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:#fff;border:3px solid var(--gold);box-shadow:0 3px 8px rgba(0,0,0,.45);cursor:grab}
+  input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--gold);cursor:grab}
+  .slabnote{font-size:.7rem;color:var(--ink-soft);display:flex;justify-content:space-between;margin-top:3px}
+
+  .res-top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+  .kpi{border-radius:18px;padding:18px;color:#fff;position:relative;overflow:hidden}
+  .kpi.profit{background:linear-gradient(135deg,#2E6CA4,#1F4E79)}
+  .kpi.payback{background:linear-gradient(135deg,#3E86A6,#245E78)}
+  .kpi .k-lbl{font-size:.74rem;opacity:.92;font-weight:700;letter-spacing:.04em}
+  .kpi .k-val{font-family:'Fraunces',serif;font-size:2rem;line-height:1.1;margin-top:4px}
+  .kpi .k-sub{font-size:.74rem;opacity:.85;margin-top:2px}
+  .kpi .wave-flag{position:absolute;right:12px;top:12px;font-size:1.3rem;transform-origin:left center;animation:wave 1.6s ease-in-out infinite}
+  @keyframes wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+  .res-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+  .mkpi{background:var(--beige-2);border-radius:14px;padding:12px;text-align:center}
+  .mkpi .v{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--ink)}
+  .mkpi .l{font-size:.68rem;color:var(--ink-soft);font-weight:600}
+
+  .chartwrap{background:var(--beige-2);border-radius:16px;padding:16px 14px 10px;margin-bottom:8px}
+  .chartwrap .ct{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;justify-content:space-between}
+  .chartwrap .ct em{font-style:normal;color:var(--ink-soft);font-weight:700}
+  svg.revchart{width:100%;height:230px;display:block;overflow:visible}
+  .rev-line{fill:none;stroke:var(--gold-lt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .flagpole{stroke:var(--ink);stroke-width:2}
+  .flag-cloth{transform-box:fill-box;transform-origin:left center;animation:flagwave 1.5s ease-in-out infinite}
+  @keyframes flagwave{0%,100%{transform:skewY(0deg) scaleX(1)}50%{transform:skewY(-6deg) scaleX(.94)}}
+  .flag-label{font-family:'Plus Jakarta Sans';font-weight:800;font-size:10px}
+  .roi-pulse{animation:roipulse 1.6s ease-in-out infinite}
+  @keyframes roipulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+  details.pnl{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+  details.pnl summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--gold-lt);list-style:none}
+  details.pnl summary::-webkit-details-marker{display:none}
+  details.pnl summary::before{content:"▸ ";transition:.2s}
+  details.pnl[open] summary::before{content:"▾ "}
+  .pnl-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.84rem}
+  .pnl-table td{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .pnl-table td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .pnl-table tr.sum td{font-weight:800;border-bottom:2px solid var(--ink)}
+  .pnl-table tr.neg td:last-child{color:var(--gold)}
+  .pnl-table tr.pos td:last-child{color:var(--green)}
+  .disclaimer{font-size:.72rem;color:#9aa7b4;margin-top:12px;line-height:1.5}
+
+  /* TERRITORY MAP */
+  .map-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
+  @media(max-width:880px){.map-wrap{grid-template-columns:1fr}}
+  .map-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow)}
+  svg.delhi{width:100%;height:auto;display:block;max-height:560px}
+  .zone{cursor:pointer;transition:.18s;stroke:#06121F;stroke-width:2}
+  .zone:hover{filter:brightness(1.12)}
+  .zone.sel{stroke:var(--gold-lt);stroke-width:3.5}
+  .zlabel{font-family:'Plus Jakarta Sans';font-weight:800;font-size:11px;fill:#0e2033;pointer-events:none}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+  .mapnote{font-size:.74rem;color:#9aa7b4;margin-top:8px}
+  .terr-panel{background:linear-gradient(160deg,#15293B,#1F3A52);color:#e7eef5;border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column}
+  .terr-panel h3{color:#fff;font-size:1.5rem;margin-bottom:2px}
+  .terr-panel .tp-demand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin:10px 0;background:rgba(169,198,222,.16);color:var(--sky)}
+  .terr-panel p.tp-areas{color:#a9bccd;font-size:.92rem;margin-bottom:16px}
+  .tp-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .tp-metrics div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
+  .tp-metrics b{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--sky);display:block;line-height:1.1}
+  .tp-metrics span{font-size:.72rem;color:#a9bccd}
+  .tp-scarcity{margin-top:auto;background:rgba(46,108,164,.22);border:1px solid rgba(169,198,222,.3);border-radius:14px;padding:14px 16px}
+  .tp-scarcity b{color:var(--sky)}
+  .slotdots{display:flex;gap:6px;margin:8px 0 2px}
+  .slotdots i{width:22px;height:8px;border-radius:999px;background:var(--sky);opacity:.9}
+
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:840px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-sm)}
+  .step .n{font-family:'Fraunces',serif;font-size:2.2rem;color:var(--blue-lt);line-height:1}
+  .step h4{font-size:1.1rem;margin:8px 0 5px}
+  .step p{font-size:.88rem;color:var(--ink-soft)}
+
+  /* FAQ */
+  .faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .faq summary{cursor:pointer;padding:20px 24px;font-weight:700;font-size:1.03rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.5rem;color:var(--gold);transition:.2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .a{padding:0 24px 20px;color:var(--ink-soft);font-size:.95rem}
+
+  /* CTA / FORM */
+  .cta-final{background:linear-gradient(135deg,#15293B,#1F3A52);color:#e7eef5;border-radius:var(--r-lg);padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:820px){.cta-final{grid-template-columns:1fr;padding:32px}}
+  .cta-final h2{color:#fff;font-size:clamp(1.9rem,4vw,2.8rem)}
+  .cta-final p{color:#a9bccd;margin:14px 0 8px}
+  .selectline{margin-top:18px;background:rgba(46,108,164,.2);border:1px solid rgba(169,198,222,.3);border-radius:14px;padding:12px 16px;font-size:.9rem;color:var(--sky);font-weight:600}
+  .form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:480px){.form .row{grid-template-columns:1fr}}
+  .form input,.form select,.form textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:.92rem;margin-bottom:12px}
+  .form input::placeholder,.form textarea::placeholder{color:#9fb1c2}
+  .form select option{color:#15293B}
+  .form label{font-size:.78rem;color:#a9bccd;font-weight:700;display:block;margin-bottom:5px}
+  .form .btn{width:100%;justify-content:center}
+
+  footer{background:var(--blue-dpr);color:#9fb1c2;padding:40px 0;font-size:.88rem}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--sky)}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="mark"><img src="img/cuira-mark.png" alt="Cuira logo"></span><span>Cuira<small>Franchise</small></span></a>
+    <div class="nav-links">
+      <a href="#about">The brand</a>
+      <a href="#market">Market</a>
+      <a href="#why">Why now</a>
+      <a href="#calculator">ROI Calculator</a>
+      <a href="#territory">Territory map</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#apply" class="btn btn-primary" style="padding:12px 22px">Reserve a slot</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">● Franchise · Delhi · only 5 founding studios</span>
+      <h1>Own the <em>craft of care.</em></h1>
+      <p class="lead">A turnkey luxury-care franchise: your own restoration studio with an <b>exclusive Delhi district</b>. We install the machines, train your team, run the marketing and handle the hard operations from our central hub — you bring the space, we run the engine.</p>
+      <div class="hero-cta">
+        <a href="#apply" class="btn btn-primary btn-lg">Reserve your district →</a>
+        <a href="#calculator" class="btn btn-ghost btn-lg">Try the ROI calculator</a>
+      </div>
+      <div class="chips">
+        <div class="chip"><b>From ₹10L</b><span>to get started</span></div>
+        <div class="chip"><b>1 district</b><span>exclusive territory each</span></div>
+        <div class="chip"><b>15% fee</b><span>no royalty, ever</span></div>
+        <div class="chip"><b>5 only</b><span>founding owners in Delhi</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="photo hero-pic" role="img" aria-label="Sneaker and leather care at the Cuira bench"></div>
+      <h3>A studio that runs itself.</h3>
+      <p class="sub">The hard parts are centralised — you focus on your city.</p>
+      <div class="mini"><div class="ic">🛠️</div><div><b>Machines + setup, done for you</b><p>Pro equipment, studio design and trained hands at launch.</p></div></div>
+      <div class="mini"><div class="ic">📞</div><div><b>Central customer handling</b><p>Leads, bookings, escalations and QC run from HQ.</p></div></div>
+      <div class="mini"><div class="ic">🚚</div><div><b>Pickup & drop handled</b><p>Flat ₹150/round-trip, customer-paid — no fleet to run.</p></div></div>
+      <div class="mini"><div class="ic">🏷️</div><div><b>Exclusive territory</b><p>Your district is yours. Only 5 studios across Delhi.</p></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- STUDIO PHOTOS -->
+<section style="padding:0">
+  <div class="wrap">
+    <div class="gallery reveal">
+      <div class="photo p1" role="img" aria-label="Sneaker cleaning and care"></div>
+      <div class="photo p2" role="img" aria-label="Luxury handbag restoration"></div>
+      <div class="photo p3" role="img" aria-label="Leather craft at the bench"></div>
+      <div class="photo p4" role="img" aria-label="Luxury car interior care"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDIBILITY -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The brand behind the franchise</span>
+      <h2>You're not buying an idea. You're joining a working atelier.</h2>
+      <p>Six years restoring sneakers, bags, leather, jackets, sofas and car interiors — the same craft, chemicals, standards and central hub your studio plugs into from day one.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="ic">🗓️</div><h4>6 years at the bench</h4><p>Over half a decade of hands-on restoration — the experience the Cuira standard was built on.</p></div>
+      <div class="feat reveal"><div class="ic">🏠</div><h4>Flagship atelier in Gurugram</h4><p>A real, running studio where that standard was proven on real client pieces — not a slide deck.</p></div>
+      <div class="feat reveal"><div class="ic">🧴</div><h4>Imported chemicals & tools</h4><p>We finish with the best imported chemicals and professional finishing tools — never local substitutes.</p></div>
+      <div class="feat reveal"><div class="ic">🏭</div><h4>A live central hub</h4><p>Complex restoration already flows through one workshop — the shared engine every franchise studio taps into.</p></div>
+      <div class="feat reveal"><div class="ic">📋</div><h4>Proven SOPs & training</h4><p>Documented processes and hands-on bench training — so quality travels with the name, not with luck.</p></div>
+      <div class="feat reveal"><div class="ic">🌐</div><h4>An established brand</h4><p>Live at <a href="https://thecuira.com" target="_blank" rel="noopener" style="color:var(--gold-lt);font-weight:700">thecuira.com</a>, serving real clients across Delhi-NCR today.</p></div>
+    </div>
+    <div class="alert reveal" style="margin-top:28px;margin-bottom:0">
+      <span class="ai">👀</span>
+      <p><b>See it for yourself.</b> On your introductory call we'll walk you through the flagship atelier, real client work and the full economics — before any commitment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market" class="band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why now</span>
+      <h2>Delhi is where India's luxury money lives.</h2>
+      <p>Sneaker culture, designer bags and luxury cars are compounding — and the people who own them are concentrated in the capital. Care & restoration is the service layer underneath all of it.</p>
+    </div>
+
+    <div class="mkt-grid">
+      <div class="stat reveal"><div class="big">$4.0B</div><div class="lbl">India sneaker market, 2025</div><div class="desc">Projected to reach $6.5B by 2034 (~5.65% CAGR).</div><div class="src">Est. IMARC Group</div></div>
+      <div class="stat reveal"><div class="big">$12.1B</div><div class="lbl">India luxury goods, 2025</div><div class="desc">Growing ~10% a year as affluence surges.</div><div class="src">Est. Euromonitor Int'l</div></div>
+      <div class="stat reveal"><div class="big">~52,000</div><div class="lbl">Luxury cars sold, India 2025</div><div class="desc">Record high; Delhi + Mumbai are ~35–40% of it.</div><div class="src">Rushlane / Mercedes-Benz India</div></div>
+      <div class="stat reveal"><div class="big">+90%</div><div class="lbl">Millionaire households vs 2021</div><div class="desc">8.7 lakh households; Delhi leads the surge.</div><div class="src">Hurun India Wealth Report 2025</div></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:54px;margin-bottom:24px">
+      <span class="eyebrow">Luxury retail density</span>
+      <h2 style="font-size:clamp(1.6rem,3.4vw,2.2rem)">The capital's luxury shelves are full — and growing.</h2>
+      <p>Delhi-NCR is India's luxury retail heartland. Every one of these pieces eventually needs cleaning, repair or restoration.</p>
+    </div>
+    <div class="mkt-grid">
+      <div class="stat reveal"><div class="big">~3 lakh</div><div class="lbl">sq ft · DLF Emporio</div><div class="desc">India's original luxury mall (Vasant Kunj): Louis Vuitton, Dior, Gucci, Cartier, Bvlgari & more.</div><div class="src">DLF / industry press</div></div>
+      <div class="stat reveal"><div class="big">95%+</div><div class="lbl">occupancy · The Chanakya</div><div class="desc">DLF's ultra-luxury mall — new wing expanding the capital's luxury footprint.</div><div class="src">DLF disclosures</div></div>
+      <div class="stat reveal"><div class="big">~35%</div><div class="lbl">of India's luxury demand</div><div class="desc">Concentrated in North India / Delhi-NCR.</div><div class="src">Market research est.</div></div>
+      <div class="stat reveal"><div class="big">65%</div><div class="lbl">of top-7 cities' luxury home sales</div><div class="desc">Delhi-NCR's share in H1 2025 — wealth is clustering here.</div><div class="src">JLL, H1 2025</div></div>
+    </div>
+
+    <div class="trend-grid">
+      <div class="trend reveal">
+        <h4>👟 What's selling — footwear</h4>
+        <ul>
+          <li>Demand for <b>rare & premium sneakers has roughly doubled in two years</b>; India now gets nearly as many Jordan drops as the US. <span style="color:#9aa7b4">— CrepDog Crew / The Established</span></li>
+          <li><b>Retro Air Jordan 1, 5 & 6</b> lead both retail and resale demand; Air Jordan searches up ~22% YoY.</li>
+          <li>Nike & Adidas premium lines + a wave of ₹10k+ drops mean more high-value pairs needing cleaning, repair and restoration.</li>
+          <li>India sneaker <b>resale</b> alone est. ~$2.8B, growing ~6% CAGR.</li>
+        </ul>
+      </div>
+      <div class="trend reveal">
+        <h4>👜 What's selling — bags & leather</h4>
+        <ul>
+          <li><b>Designer handbag prices rose ~10.2% a year</b> (2022–25) — owners now protect bags like assets. <span style="color:#9aa7b4">— Kotak Private Luxury Index 2025</span></li>
+          <li>India second-hand luxury est. <b>~$751M (2025)</b>, handbags ~38% of it, ~9.55% CAGR — resale value depends on condition.</li>
+          <li>Pre-owned demand led by <b>Hermès, Chanel, Goyard</b>; Tata CLiQ Luxury saw ~2× GMV growth in pre-owned crossbody bags.</li>
+          <li>Leather sofas & luxury-car interiors add a high-ticket, repeat-service layer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fest reveal">
+      <div class="fp" role="img" aria-label="Sneaker culture in Delhi NCR"></div>
+      <div class="ft">
+        <span class="eyebrow">Culture is here — in Delhi NCR</span>
+        <h3>The Indian Sneaker Festival exploded in Delhi NCR.</h3>
+        <p>What began in 2021 as a meet-up of a few hundred sneakerheads in Gurugram has grown into India's biggest sneaker & streetwear festival — drawing global headliners and a crowd that treats footwear as culture, not commodity.</p>
+        <div class="festnums">
+          <div><b>35,000+</b><span>fans expected, 2-day edition</span></div>
+          <div><b>80+</b><span>sneaker & streetwear brands</span></div>
+          <div><b>2021→now</b><span>few hundred → festival scale</span></div>
+        </div>
+        <p style="margin-top:16px;font-size:.78rem;color:#8697a8">Source: Indian Sneaker Festival (Trix Entertainment) / The Wire, Time Out. A culture that buys premium sneakers also pays to keep them pristine.</p>
+      </div>
+    </div>
+
+    <p class="disclaimer reveal">Figures are third-party market estimates (IMARC, Euromonitor, Hurun India, Kotak Private, JLL, Rushlane, DLF and industry press) covering India / Delhi-NCR, shown to illustrate market potential. They are not store-level projections or guarantees.</p>
+  </div>
+</section>
+
+<!-- WHY CUIRA NOW -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why Cuira, why now</span>
+      <h2>The market is ready. The service layer isn't built yet.</h2>
+      <p>Thousands of premium pieces are sold in Delhi every month — but trusted, premium care is scattered and unbranded. That gap is the opportunity, and it won't stay open.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal"><div class="num">1</div><h4>First-mover in a white space</h4><p>Luxury care in Delhi is informal and fragmented. A branded, standardised atelier can own trust before anyone else scales.</p></div>
+      <div class="why reveal"><div class="num">2</div><h4>Demand is already here</h4><p>Record luxury-car sales, a doubling sneaker culture and 10%/yr handbag price growth mean more high-value pieces to protect — today, not someday.</p></div>
+      <div class="why reveal"><div class="num">3</div><h4>Turnkey, not trial-and-error</h4><p>Machines, SOPs, software, training and a central restoration hub. You skip the years of figuring out the craft.</p></div>
+      <div class="why reveal"><div class="num">4</div><h4>Exclusive territory</h4><p>Only 5 studios in Delhi, each with a protected district. You're building a local monopoly on the Cuira name.</p></div>
+      <div class="why reveal"><div class="num">5</div><h4>Low operating drag</h4><p>Flat 15% operating fee, no royalty, customer-paid logistics, and HQ running marketing & customer ops on your behalf.</p></div>
+      <div class="why reveal"><div class="num">6</div><h4>Recurring, repeat revenue</h4><p>Care isn't one-and-done. Sneakers, bags, sofas and car interiors come back — building a loyal, compounding client base.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator" class="band">
+  <div class="wrap">
+    <div class="sec-head reveal" style="max-width:800px">
+      <span class="eyebrow">Interactive · plan your numbers</span>
+      <h2>Model your studio's returns.</h2>
+      <p>Drag your expected monthly orders and cost sliders. The revenue graph and your profit update live, with flags marking your monthly operating profit and the month you recover your investment.</p>
+    </div>
+
+    <div class="calc">
+      <div class="panel reveal">
+        <h3>Your monthly orders</h3>
+        <p class="ph">Fixed, GST-inclusive rates shown per service.</p>
+        <div class="inputs-scroll">
+          <div class="fg-title">Cleaning — you keep the full bill</div>
+          <div class="ctrl"><label>Shoe / sneaker cleaning <span class="rate">₹799 / pair</span><span class="val"><span id="v_shoeDay">12</span> / day</span></label><input type="range" id="shoeDay" min="0" max="40" value="12"><div class="slabnote"><span>0</span><span>40 pairs a day</span></div></div>
+          <div class="ctrl"><label>Bag cleaning <span class="rate">₹999 / bag</span><span class="val"><span id="v_bagClean">20</span> / mo</span></label><input type="range" id="bagClean" min="0" max="120" value="20"></div>
+          <div class="ctrl"><label>Jacket cleaning <span class="rate">₹1,400 / jacket</span><span class="val"><span id="v_jacket">8</span> / mo</span></label><input type="range" id="jacket" min="0" max="80" value="8"></div>
+
+          <div class="fg-title">Restoration & deep care — 35% store share*</div>
+          <div class="ctrl"><label>Sneaker repair / restoration <span class="rate">₹2,200 / pair</span><span class="val"><span id="v_sneakRes">15</span> / mo</span></label><input type="range" id="sneakRes" min="0" max="120" value="15"></div>
+          <div class="ctrl"><label>Bag restoration <span class="rate">₹5,000 / bag</span><span class="val"><span id="v_bagRes">4</span> / mo</span></label><input type="range" id="bagRes" min="0" max="60" value="4"></div>
+          <div class="ctrl"><label>Sofa cleaning <span class="rate">₹3,000 / 3-seater</span><span class="val"><span id="v_sofa">6</span> / mo</span></label><input type="range" id="sofa" min="0" max="60" value="6"></div>
+          <div class="ctrl"><label>Car interior cleaning <span class="rate">₹4,000 / order</span><span class="val"><span id="v_car">4</span> / mo</span></label><input type="range" id="car" min="0" max="40" value="4"></div>
+
+          <div class="fg-title">Growth & cost sliders</div>
+          <div class="ctrl"><label>Month-on-month revenue growth <span class="val"><span id="v_growth">6</span>%</span></label><input type="range" id="growth" min="0" max="12" value="6"><div class="slabnote"><span>flat</span><span>+12% / month</span></div></div>
+          <div class="ctrl"><label>Monthly rent <span class="val">₹<span id="v_rent">25</span>k</span></label><input type="range" id="rent" min="20000" max="30000" step="1000" value="25000"><div class="slabnote"><span>₹20k</span><span>₹30k</span></div></div>
+          <div class="ctrl"><label>Electricity <span class="val">₹<span id="v_elec">7</span>k</span></label><input type="range" id="elec" min="6000" max="8000" step="500" value="7000"><div class="slabnote"><span>₹6k</span><span>₹8k</span></div></div>
+          <div class="ctrl"><label>Marketing spend (we run it) <span class="val">₹<span id="v_mkt">17</span>k</span></label><input type="range" id="mkt" min="15000" max="20000" step="1000" value="17000"><div class="slabnote"><span>₹15k</span><span>₹20k → +5% revenue</span></div></div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="res-top">
+          <div class="kpi profit"><span class="wave-flag">🚩</span><div class="k-lbl">AVG MONTHLY OPERATING PROFIT (YR 1)</div><div class="k-val" id="k_profit">₹—</div><div class="k-sub">per month, after all costs</div></div>
+          <div class="kpi payback"><span class="wave-flag">🏁</span><div class="k-lbl">RETURN ON INVESTMENT</div><div class="k-val" id="k_payback">—</div><div class="k-sub">to recover ₹9L setup</div></div>
+        </div>
+        <div class="res-row">
+          <div class="mkpi"><div class="v" id="k_rev">₹—</div><div class="l">Month-1 revenue</div></div>
+          <div class="mkpi"><div class="v" id="k_margin">—%</div><div class="l">Operating margin</div></div>
+          <div class="mkpi"><div class="v" id="k_year">₹—</div><div class="l">Year-1 profit</div></div>
+        </div>
+        <div class="chartwrap">
+          <div class="ct"><span>Monthly revenue — dynamic growth</span><em id="chart_growth">+6%/mo</em></div>
+          <svg class="revchart" id="revchart" viewBox="0 0 600 230" preserveAspectRatio="none" aria-label="Revenue growth projection chart"></svg>
+        </div>
+        <details class="pnl">
+          <summary>See the month-1 breakdown</summary>
+          <table class="pnl-table" id="pnl"></table>
+        </details>
+        <p class="disclaimer">*Restoration, sofa & car-interior services are fulfilled with the central hub, which takes a 65% revenue share — the store keeps 35% (after GST). Cleaning (shoe, bag, jacket) is kept in full. Operating fee 15% of the store's net revenue; no royalty. Staff: base ₹50k team covers up to 20 pairs/day cleaning + ~30 bags/mo; +₹15k staff per extra 10 pairs/day. Pickup/drop (₹150/round-trip order) is charged to the customer — revenue-neutral. Software ₹20k/yr. Illustrative projection on company assumptions — not a guarantee of earnings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="offer">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The offer</span>
+      <h2>One flagship atelier. Five founding studios.</h2>
+      <p>Each founding owner gets a full restoration studio and an <b>exclusive district territory</b>. Everything you need to open and run comes in the box.</p>
+    </div>
+    <div class="photo wide-photo reveal" role="img" aria-label="A Cuira restoration studio"></div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="ic">🧰</div><h4>Machines & studio setup</h4><p>Professional equipment and interior/studio setup designed to the Cuira standard, installed and ready.</p></div>
+      <div class="feat reveal"><div class="ic">🎓</div><h4>Hands-on training</h4><p>No restoration background needed. We train you and your team at the bench until you meet standard.</p></div>
+      <div class="feat reveal"><div class="ic">📱</div><h4>In-house software</h4><p>Bookings, tracking, billing and customer records — the operating system of your studio.</p></div>
+      <div class="feat reveal"><div class="ic">🏭</div><h4>Central restoration hub</h4><p>Complex restoration is handled by our central workshop so quality never depends on local skill alone.</p></div>
+      <div class="feat reveal"><div class="ic">📣</div><h4>Marketing on your behalf</h4><p>We run your online marketing for you — on your ad budget — to keep leads flowing into your district.</p></div>
+      <div class="feat reveal"><div class="ic">🛡️</div><h4>Exclusive territory</h4><p>Your district is protected. With only 5 studios in Delhi, you're never competing with another Cuira.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TERRITORY MAP -->
+<section id="territory" class="band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Claim your ground</span>
+      <h2>Delhi, district by district.</h2>
+      <p>All 11 districts of Delhi, mapped and rated by business potential. Tap a district to see its catchments and demand — then reserve it.</p>
+    </div>
+
+    <div class="alert reveal">
+      <span class="ai">⚑</span>
+      <p><b>How territories are allotted:</b> Districts are assigned at Cuira's discretion, confirmed through discussion and a signed <b>first-mover Letter of Intent (LOI)</b>. Reserving here registers your interest and priority — it does not by itself allot the district. Earlier LOIs get first right over a territory.</p>
+    </div>
+
+    <div class="map-wrap">
+      <div class="map-card reveal">
+        <svg class="delhi" id="delhimap" viewBox="0 0 452 484" aria-label="Map of Delhi's 11 districts by business potential">
+          <g id="zones"></g>
+          <g id="zlabels"></g>
+          <path id="delhi-outline" fill="none" stroke="#C9A869" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+        <div class="legend">
+          <span><i style="background:#1F4E79"></i>Very high potential</span>
+          <span><i style="background:#2E6CA4"></i>High</span>
+          <span><i style="background:#6FA3C7"></i>Strong</span>
+          <span><i style="background:#A9C6DE"></i>Emerging</span>
+        </div>
+        <p class="mapnote">Map: real Delhi district boundaries (approx., via open GIS data). Potential ratings are Cuira's indicative view from affluence & luxury-retail density, not guarantees.</p>
+      </div>
+      <div class="terr-panel reveal" id="terrPanel">
+        <span class="eyebrow">Selected district</span>
+        <h3 id="tp-name">South Delhi</h3>
+        <span class="tp-demand" id="tp-demand">Very high demand</span>
+        <p class="tp-areas" id="tp-areas"></p>
+        <div class="tp-metrics">
+          <div><b id="tp-m1">—</b><span>Affluence index</span></div>
+          <div><b id="tp-m2">—</b><span>Premium footfall</span></div>
+        </div>
+        <div class="tp-scarcity">
+          <b>Founding slots across Delhi</b>
+          <div class="slotdots"><i></i><i></i><i></i><i></i><i></i></div>
+          <span style="font-size:.84rem;color:#a9bccd">5 total · <b style="color:var(--sky)" id="tp-status">this district is open</b>. One studio per district — allotted on discussion + first-mover LOI.</span>
+        </div>
+        <button class="btn btn-primary" id="claimBtn" style="margin-top:14px;width:100%;justify-content:center">Reserve <span id="claimName">South Delhi</span> →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section id="offer2">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">The money, plainly</span><h2>What you put in.</h2></div>
+    <div class="mkt-grid">
+      <div class="stat reveal"><div class="big">₹3L</div><div class="lbl">Franchise fee</div><div class="desc">One-time, to join as a founding owner.</div></div>
+      <div class="stat reveal"><div class="big">₹4.5L</div><div class="lbl">Machines</div><div class="desc">Full professional equipment package.</div></div>
+      <div class="stat reveal"><div class="big">₹1.5L</div><div class="lbl">Setup</div><div class="desc">Studio fit-out & launch setup.</div></div>
+      <div class="stat reveal"><div class="big">₹20k<span style="font-size:1rem">/yr</span></div><div class="lbl">Software</div><div class="desc">Annual platform fee. 15% operating fee, no royalty.</div></div>
+    </div>
+    <div style="text-align:center;margin-top:28px" class="reveal"><span class="eyebrow" style="font-size:.95rem">Total to open your studio — from ₹10 lakh</span></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="band">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">How it works</span><h2>From enquiry to open doors.</h2></div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h4>Enquiry & LOI</h4><p>Tell us your district and why Cuira. A first-mover LOI secures your priority.</p></div>
+      <div class="step reveal"><div class="n">02</div><h4>Introductory call</h4><p>We walk through the plan, confirm the territory and the full investment.</p></div>
+      <div class="step reveal"><div class="n">03</div><h4>Studio setup</h4><p>Space, machines, interiors and software — installed to standard.</p></div>
+      <div class="step reveal"><div class="n">04</div><h4>Training & launch</h4><p>Hands-on training, then we switch on marketing and leads.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="sec-head reveal"><span class="eyebrow">Good to know</span><h2>Questions, answered.</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>Do I need a restoration background?</summary><div class="a">No. We train you and your team at the bench, and complex work goes to our central hub. You bring service instinct and pride in the name — we bring the craft.</div></details>
+      <details class="reveal"><summary>How is a territory allotted to me?</summary><div class="a">Delhi is limited to 5 founding studios, one per district. Districts are allotted at Cuira's discretion, confirmed through discussion and a signed first-mover Letter of Intent (LOI). Reserving on this page registers your interest — earlier LOIs get first right over a district.</div></details>
+      <details class="reveal"><summary>What's the operating fee and is there royalty?</summary><div class="a">A flat 15% of the store's net revenue as an operating fee, and <b>no royalty</b>. For restoration, sofa and car-interior services, the central hub takes a 65% revenue share and the store keeps 35% after GST.</div></details>
+      <details class="reveal"><summary>Who handles marketing and customers?</summary><div class="a">We do — centrally. Online marketing runs on your behalf on your budget, and HQ handles customer calls, lead routing, escalations and quality control.</div></details>
+      <details class="reveal"><summary>What about pickup and delivery?</summary><div class="a">The company provides pickup & drop at a flat ₹150 per round-trip order, charged to the customer — so it's revenue-neutral for you, with no fixed logistics cost or fleet to run.</div></details>
+      <details class="reveal"><summary>What does it cost to start?</summary><div class="a">From ₹10 lakh: ₹3L franchise fee, ₹4.5L machines, ₹1.5L setup, plus ₹20k/yr software and working capital. We detail every line on the introductory call.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / FORM -->
+<section id="apply">
+  <div class="wrap">
+    <div class="cta-final reveal">
+      <div>
+        <span class="eyebrow">Only 5 slots · Delhi</span>
+        <h2>Reserve your founding district.</h2>
+        <p>Tell us a little about you and where you'd like to build. We'll call to arrange an introductory conversation.</p>
+        <div class="selectline">We're only offering <b>5 franchises</b> across Delhi — so we choose our partners too. Districts are allotted on discussion + a first-mover LOI.</div>
+        <p style="color:var(--sky);font-weight:700;margin-top:18px">Prefer to talk? <a href="https://wa.me/919315000840" target="_blank" rel="noopener">WhatsApp us →</a></p>
+      </div>
+      <form class="form" id="applyForm">
+        <label>Full name</label>
+        <input required id="f_name" placeholder="Your name">
+        <label>Which area of Delhi are you planning a store in?</label>
+        <input required id="f_area" placeholder="e.g. South Delhi / Dwarka / Rohini">
+        <div class="row">
+          <div><label>Your profession</label><input id="f_prof" placeholder="e.g. business owner, doctor…"></div>
+          <div><label>Your budget</label>
+            <select id="f_budget">
+              <option value="">Select…</option>
+              <option>₹10–15 lakh</option>
+              <option>₹15–25 lakh</option>
+              <option>₹25 lakh+</option>
+            </select>
+          </div>
+        </div>
+        <label>Phone / WhatsApp</label>
+        <input required id="f_phone" placeholder="+91…">
+        <button type="submit" class="btn btn-primary">Reserve my founding slot →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="logo" style="color:#e7eef5"><span class="mark"><img src="img/cuira-mark.png" alt="Cuira logo"></span><span style="font-size:1.3rem">Cuira</span></div>
+    <div>The craft of care — leather, shoe & bag restoration. Flagship atelier, Gurugram.</div>
+    <div><a href="https://wa.me/919315000840" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:care@thecuira.com">care@thecuira.com</a></div>
+  </div>
+</footer>
+
+<script src="mapdata.js"></script>
+<script>
+(function(){
+  "use strict";
+  var GST=1.18;
+  var RATE={shoe:799,bagClean:999,jacket:1400,sneakRes:2200,bagRes:5000,sofa:3000,car:4000};
+  var INVEST=900000;
+  var SOFT_MO=20000/12;
+
+  var ids=['shoeDay','bagClean','jacket','sneakRes','bagRes','sofa','car','growth','rent','elec','mkt'];
+  var el={};
+  ids.forEach(function(id){el[id]=document.getElementById(id);});
+
+  function inr(n){n=Math.round(n);return '₹'+n.toLocaleString('en-IN');}
+  function short(n){return n>=100000?('₹'+(n/100000).toFixed(1)+'L'):('₹'+Math.round(n/1000)+'k');}
+  function paintRange(r){var min=+r.min,max=+r.max,v=+r.value;r.style.setProperty('--p',((v-min)/(max-min))*100+'%');}
+  function staffCost(d){var b=50000;if(d>20)b+=Math.ceil((d-20)/10)*15000;return b;}
+
+  function compute(){
+    var shoeDay=+el.shoeDay.value, shoesMo=shoeDay*30;
+    var bagClean=+el.bagClean.value, jacket=+el.jacket.value;
+    var sneakRes=+el.sneakRes.value, bagRes=+el.bagRes.value, sofa=+el.sofa.value, car=+el.car.value;
+    var growth=+el.growth.value/100, rent=+el.rent.value, elec=+el.elec.value, mkt=+el.mkt.value;
+    var grossClean = shoesMo*RATE.shoe + bagClean*RATE.bagClean + jacket*RATE.jacket;
+    var grossHub   = sneakRes*RATE.sneakRes + bagRes*RATE.bagRes + sofa*RATE.sofa + car*RATE.car;
+    var cleanEx = grossClean/GST, hubEx = grossHub/GST;
+    var storeHubShare = hubEx*0.35, hubTakes = hubEx*0.65;
+    var storeRev = cleanEx + storeHubShare;
+    var staff = staffCost(shoeDay);
+    var orders = Math.ceil((shoesMo + sneakRes + bagClean + bagRes + jacket)/2);
+    var uplift = Math.max(0,(mkt-15000)/5000)*0.05;
+    var fixed = rent+elec+staff+mkt+SOFT_MO;
+    var rev1 = storeRev*(1+uplift);
+    var opFee1 = rev1*0.15;
+    var profit1 = rev1 - opFee1 - fixed;
+    var margin1 = rev1>0 ? (profit1/rev1*100) : 0;
+    var revSeries=[], profitSeries=[], cum=0, payback=null, yearProfit=0;
+    for(var m=1;m<=12;m++){
+      var factor=Math.pow(1+growth,m-1)*(1+uplift);
+      var rev=storeRev*factor;
+      var pr=rev - rev*0.15 - fixed;
+      revSeries.push(rev); profitSeries.push(pr);
+      yearProfit+=pr; cum+=pr;
+      if(payback===null && cum>=INVEST){var prev=cum-pr;payback=(m-1)+(pr>0?(INVEST-prev)/pr:1);}
+    }
+    return {rev1:rev1,profit1:profit1,margin1:margin1,revSeries:revSeries,profitSeries:profitSeries,
+      yearProfit:yearProfit,avgMo:yearProfit/12,payback:payback,
+      breakdown:{grossClean:grossClean,grossHub:grossHub,cleanEx:cleanEx,hubEx:hubEx,hubTakes:hubTakes,
+        storeRev:rev1,opFee:opFee1,rent:rent,elec:elec,staff:staff,orders:orders,mkt:mkt,soft:SOFT_MO,profit1:profit1}};
+  }
+
+  function drawChart(r){
+    var svg=document.getElementById('revchart');
+    var W=600,H=230,padL=6,padR=6,padB=22,padT=26;
+    var n=r.revSeries.length, max=Math.max.apply(null,r.revSeries);
+    var x=function(i){return padL + i*((W-padL-padR)/(n-1));};
+    var y=function(v){return padT + (1-v/(max||1))*(H-padT-padB);};
+    var linePts=r.revSeries.map(function(v,i){return x(i)+','+y(v);}).join(' ');
+    var areaPts=padL+','+(H-padB)+' '+linePts+' '+x(n-1)+','+(H-padB);
+    var pbIdx = r.payback!==null ? Math.min(n-1,Math.round(r.payback)) : null;
+    var s='';
+    s+='<defs><linearGradient id="revgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9A869" stop-opacity="0.34"/><stop offset="100%" stop-color="#C9A869" stop-opacity="0.015"/></linearGradient></defs>';
+    s+='<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="#294258" stroke-width="1"/>';
+    s+='<polygon points="'+areaPts+'" fill="url(#revgrad)"/>';
+    s+='<polyline class="rev-line" id="revline" points="'+linePts+'"/>';
+    for(var i=0;i<n;i++){ s+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="#9aa7b4" font-family="Plus Jakarta Sans">M'+(i+1)+'</text>'; }
+    r.revSeries.forEach(function(v,i){ s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="2.6" fill="#E6D4A6"/>'; });
+    var lx=x(n-1), ly=y(r.revSeries[n-1]);
+    s+=flag(lx, ly, '🚩', 'Profit '+short(r.profitSeries[n-1])+'/mo', '#2E6CA4', 'right');
+    if(pbIdx!==null){
+      var px=x(pbIdx), py=y(r.revSeries[pbIdx]);
+      s+='<line class="roi-pulse" x1="'+px+'" y1="'+padT+'" x2="'+px+'" y2="'+(H-padB)+'" stroke="#B89B5F" stroke-width="1.5" stroke-dasharray="4 4"/>';
+      s+=flag(px, py, '🏁', 'Break-even M'+(Math.max(1,Math.ceil(r.payback))), '#3E86A6', (pbIdx>n-3?'right':'left'));
+    }
+    svg.innerHTML=s;
+    var line=document.getElementById('revline');
+    try{ var len=line.getTotalLength(); line.style.transition='none'; line.style.strokeDasharray=len; line.style.strokeDashoffset=len; line.getBoundingClientRect(); line.style.transition='stroke-dashoffset .9s ease'; line.style.strokeDashoffset=0; }catch(e){}
+  }
+  function flag(px,py,emoji,label,color,dir){
+    var poleTop=Math.max(14,py-46);
+    var g='<g><line class="flagpole" x1="'+px+'" y1="'+py+'" x2="'+px+'" y2="'+poleTop+'"/><circle cx="'+px+'" cy="'+py+'" r="3.4" fill="'+color+'"/>';
+    var w=Math.max(96, label.length*6.2+16);
+    var rx = dir==='right' ? px-w : px;
+    g+='<g class="flag-cloth"><rect x="'+rx+'" y="'+poleTop+'" width="'+w+'" height="20" rx="5" fill="'+color+'"/><text x="'+(rx+8)+'" y="'+(poleTop+14)+'" class="flag-label" fill="#fff">'+emoji+' '+label+'</text></g></g>';
+    return g;
+  }
+
+  function render(){
+    document.getElementById('v_shoeDay').textContent=el.shoeDay.value;
+    document.getElementById('v_bagClean').textContent=el.bagClean.value;
+    document.getElementById('v_jacket').textContent=el.jacket.value;
+    document.getElementById('v_sneakRes').textContent=el.sneakRes.value;
+    document.getElementById('v_bagRes').textContent=el.bagRes.value;
+    document.getElementById('v_sofa').textContent=el.sofa.value;
+    document.getElementById('v_car').textContent=el.car.value;
+    document.getElementById('v_growth').textContent=el.growth.value;
+    document.getElementById('v_rent').textContent=Math.round(el.rent.value/1000);
+    document.getElementById('v_elec').textContent=(el.elec.value/1000);
+    document.getElementById('v_mkt').textContent=Math.round(el.mkt.value/1000);
+    document.getElementById('chart_growth').textContent='+'+el.growth.value+'%/mo';
+    ids.forEach(function(id){paintRange(el[id]);});
+    var r=compute();
+    document.getElementById('k_profit').textContent=inr(r.avgMo);
+    document.getElementById('k_rev').textContent=inr(r.rev1);
+    document.getElementById('k_margin').textContent=Math.round(r.margin1)+'%';
+    document.getElementById('k_year').textContent=inr(r.yearProfit);
+    var pb=document.getElementById('k_payback');
+    pb.textContent=(r.payback===null||r.avgMo<=0)?'12 mo+':((r.payback<1?'<1':r.payback.toFixed(1))+' mo');
+    drawChart(r);
+    var b=r.breakdown;
+    var rows=[
+      ['Gross bills collected (GST-incl.)', inr(b.grossClean+b.grossHub),''],
+      ['Less GST (18%)', '− '+inr((b.grossClean+b.grossHub)-(b.cleanEx+b.hubEx)),'neg'],
+      ['Net revenue (ex-GST)', inr(b.cleanEx+b.hubEx),''],
+      ['Less central hub share (65%)', '− '+inr(b.hubTakes),'neg'],
+      ['Your store revenue', inr(b.storeRev),'sum'],
+      ['Operating fee (15%)', '− '+inr(b.opFee),'neg'],
+      ['Rent', '− '+inr(b.rent),'neg'],
+      ['Electricity', '− '+inr(b.elec),'neg'],
+      ['Staff salaries', '− '+inr(b.staff),'neg'],
+      ['Pickup &amp; drop ('+b.orders+' orders)', 'charged to customer · ₹0',''],
+      ['Marketing', '− '+inr(b.mkt),'neg'],
+      ['Software (monthly)', '− '+inr(b.soft),'neg'],
+      ['Monthly operating profit', inr(b.profit1),'sum pos']
+    ];
+    document.getElementById('pnl').innerHTML=rows.map(function(row){return '<tr class="'+(row[2]||'')+'"><td>'+row[0]+'</td><td>'+row[1]+'</td></tr>';}).join('');
+  }
+  ids.forEach(function(id){el[id].addEventListener('input',render);});
+  render();
+
+  /* ---- TERRITORY MAP (real Delhi districts) ---- */
+  var TIER_COLOR={1:'#1F4E79',2:'#2E6CA4',3:'#6FA3C7',4:'#A9C6DE'};
+  var DEMAND={1:'Very high demand',2:'High demand',3:'Strong demand',4:'Emerging market'};
+  var zonesG=document.getElementById('zones'), labelsG=document.getElementById('zlabels');
+  document.getElementById('delhi-outline').setAttribute('d', MAPOUT);
+  var LABEL_SHORT={ne:'N-East',se:'S-East'};   /* short labels for cramped eastern districts */
+  var LABEL_SMALL={ne:1,shd:1,se:1,e:1};
+  var sz='', sl='';
+  MAPD.forEach(function(z){
+    sz+='<path class="zone" data-id="'+z.id+'" d="'+z.d+'" fill="'+TIER_COLOR[z.tier]+'"></path>';
+    var fill = z.tier<=2 ? '#ffffff' : '#0e2033';
+    var label = LABEL_SHORT[z.id] || z.name;
+    var fs = LABEL_SMALL[z.id] ? ' font-size="9"' : '';
+    sl+='<text class="zlabel" x="'+z.lx+'" y="'+z.ly+'" text-anchor="middle"'+fs+' style="fill:'+fill+'">'+label+'</text>';
+  });
+  zonesG.innerHTML=sz; labelsG.innerHTML=sl;
+
+  var currentZone=null;
+  function selectZone(z){
+    currentZone=z;
+    Array.prototype.forEach.call(document.querySelectorAll('.zone'),function(n){n.classList.toggle('sel',n.getAttribute('data-id')===z.id);});
+    document.getElementById('tp-name').textContent=z.name+' Delhi';
+    document.getElementById('claimName').textContent=z.name+' Delhi';
+    document.getElementById('tp-demand').textContent=DEMAND[z.tier];
+    document.getElementById('tp-areas').textContent='Key catchments: '+z.areas+'.';
+    document.getElementById('tp-m1').textContent=z.m1;
+    document.getElementById('tp-m2').textContent=z.m2;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.zone'),function(node){
+    node.addEventListener('click',function(){ var z=MAPD.filter(function(x){return x.id===node.getAttribute('data-id');})[0]; if(z)selectZone(z); });
+  });
+  selectZone(MAPD.filter(function(z){return z.id==='s';})[0] || MAPD[0]);
+
+  document.getElementById('claimBtn').addEventListener('click',function(){
+    if(!currentZone) return;
+    var area=document.getElementById('f_area');
+    area.value=currentZone.name+' Delhi';
+    document.getElementById('apply').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){ area.style.transition='box-shadow .3s'; area.style.boxShadow='0 0 0 3px rgba(169,198,222,.9)';
+      try{document.getElementById('f_name').focus({preventScroll:true});}catch(e){}
+      setTimeout(function(){area.style.boxShadow='none';},1400); },620);
+  });
+
+  /* ---- FORM -> WHATSAPP ---- */
+  document.getElementById('applyForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return encodeURIComponent(document.getElementById(id).value||'—');};
+    var msg='Hi Cuira — I would like to reserve a founding franchise slot.%0A%0A'+
+      'Name: '+v('f_name')+'%0A'+'Area in Delhi: '+v('f_area')+'%0A'+
+      'Profession: '+v('f_prof')+'%0A'+'Budget: '+v('f_budget')+'%0A'+'Phone: '+v('f_phone');
+    window.open('https://wa.me/919315000840?text='+msg,'_blank');
+  });
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(n){io.observe(n);});
+})();
+</script>
+</body>
+</html>
