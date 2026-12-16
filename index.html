@@ -223,6 +223,37 @@
   .pnl-table tr.neg td:last-child{color:var(--gold)}
   .pnl-table tr.pos td:last-child{color:var(--green)}
   .disclaimer{font-size:.72rem;color:#9aa7b4;margin-top:12px;line-height:1.5}
+  /* STEPPER INPUTS (circle +/-) */
+  .srow{padding:13px 0;border-top:1px dashed var(--line)}
+  .srow.first{border-top:none}
+  .srow-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+  .srow .sname{font-weight:700;font-size:.94rem}
+  .srow .rate{font-size:.72rem;color:#9aa7b4;font-weight:700;white-space:nowrap}
+  .stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+  .rnd{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(201,168,105,.5);background:rgba(201,168,105,.08);color:var(--gold-lt);font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none;transition:.14s;font-family:inherit;-webkit-tap-highlight-color:transparent;user-select:none}
+  .rnd:hover{background:var(--gold);color:#07131F;border-color:var(--gold)}
+  .rnd:active{transform:scale(.9)}
+  .rnd:disabled{opacity:.3;cursor:not-allowed;transform:none;background:rgba(201,168,105,.08);color:var(--gold-lt);border-color:rgba(201,168,105,.3)}
+  .stpval{flex:1;text-align:center;line-height:1.05}
+  .stpval b{font-family:'Fraunces',serif;font-size:1.55rem;color:var(--ink);display:block}
+  .stpval small{font-size:.7rem;color:var(--ink-soft);font-weight:600}
+  /* LIVE RESULTS BAR (mobile sticky) */
+  .livebar{position:sticky;top:70px;z-index:40;display:none;background:rgba(9,20,33,.94);backdrop-filter:blur(10px);border:1px solid rgba(201,168,105,.35);border-radius:16px;padding:11px 12px;margin-bottom:18px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .livebar .lb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+  .livebar .lb{position:relative}
+  .livebar .lb+.lb::before{content:"";position:absolute;left:0;top:10%;height:80%;width:1px;background:var(--line)}
+  .livebar .lb b{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--gold-lt);display:block;line-height:1.1}
+  .livebar .lb span{font-size:.6rem;color:var(--ink-soft);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  @media(max-width:960px){.livebar{display:block}}
+  /* RECOMMENDED COST TABLE (detached) */
+  .costcard{margin-top:22px}
+  .costcard h3{font-size:1.2rem;margin-bottom:2px}
+  .cost-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem}
+  .cost-table td{padding:11px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+  .cost-table td:last-child{text-align:right;font-family:'Fraunces',serif;color:var(--gold-lt);font-weight:600;white-space:nowrap;padding-left:12px}
+  .cost-table td .sub{display:block;font-size:.72rem;color:#9aa7b4;font-weight:400;font-family:'Plus Jakarta Sans';margin-top:2px}
+  .cost-setup{margin-top:16px;background:rgba(201,168,105,.08);border:1px solid rgba(201,168,105,.22);border-radius:14px;padding:14px 16px;font-size:.9rem;color:var(--ink-soft)}
+  .cost-setup b{color:var(--gold-lt)}
 
   /* TERRITORY MAP */
   .map-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
@@ -377,31 +408,32 @@
     <div class="sec-head reveal" style="max-width:800px">
       <span class="eyebrow">Interactive · plan your numbers</span>
       <h2>Model your studio's returns.</h2>
-      <p>Drag your monthly orders and costs — profit, payback and the revenue graph update live.</p>
+      <p>Tap to set your monthly orders — profit, payback and the revenue graph update live. Costs use our recommended figures (shown below).</p>
+    </div>
+
+    <div class="livebar" id="liveBar">
+      <div class="lb-grid">
+        <div class="lb"><b id="lb_profit">₹—</b><span>Profit / mo</span></div>
+        <div class="lb"><b id="lb_payback">—</b><span>Payback</span></div>
+        <div class="lb"><b id="lb_margin">—%</b><span>Margin</span></div>
+      </div>
     </div>
 
     <div class="calc">
       <div class="panel reveal">
         <h3>Your monthly orders</h3>
-        <p class="ph">Fixed, GST-inclusive rates shown per service.</p>
-        <div class="inputs-scroll">
-          <div class="fg-title">Cleaning — you keep the full bill</div>
-          <div class="ctrl"><label>Shoe / sneaker cleaning <span class="rate">₹799 / pair</span><span class="val"><span id="v_shoeDay">12</span> / day</span></label><input type="range" id="shoeDay" min="0" max="40" value="12"><div class="slabnote"><span>0</span><span>40 pairs a day</span></div></div>
-          <div class="ctrl"><label>Bag cleaning <span class="rate">₹999 / bag</span><span class="val"><span id="v_bagClean">20</span> / mo</span></label><input type="range" id="bagClean" min="0" max="120" value="20"></div>
-          <div class="ctrl"><label>Jacket cleaning <span class="rate">₹1,400 / jacket</span><span class="val"><span id="v_jacket">8</span> / mo</span></label><input type="range" id="jacket" min="0" max="80" value="8"></div>
-
-          <div class="fg-title">Restoration & deep care — 35% store share*</div>
-          <div class="ctrl"><label>Sneaker repair / restoration <span class="rate">₹2,200 / pair</span><span class="val"><span id="v_sneakRes">15</span> / mo</span></label><input type="range" id="sneakRes" min="0" max="120" value="15"></div>
-          <div class="ctrl"><label>Bag restoration <span class="rate">₹5,000 / bag</span><span class="val"><span id="v_bagRes">4</span> / mo</span></label><input type="range" id="bagRes" min="0" max="60" value="4"></div>
-          <div class="ctrl"><label>Sofa cleaning <span class="rate">₹3,000 / 3-seater</span><span class="val"><span id="v_sofa">6</span> / mo</span></label><input type="range" id="sofa" min="0" max="60" value="6"></div>
-          <div class="ctrl"><label>Car interior cleaning <span class="rate">₹4,000 / order</span><span class="val"><span id="v_car">4</span> / mo</span></label><input type="range" id="car" min="0" max="40" value="4"></div>
-
-          <div class="fg-title">Growth & cost sliders</div>
-          <div class="ctrl"><label>Month-on-month revenue growth <span class="val"><span id="v_growth">6</span>%</span></label><input type="range" id="growth" min="0" max="12" value="6"><div class="slabnote"><span>flat</span><span>+12% / month</span></div></div>
-          <div class="ctrl"><label>Monthly rent <span class="val">₹<span id="v_rent">25</span>k</span></label><input type="range" id="rent" min="20000" max="30000" step="1000" value="25000"><div class="slabnote"><span>₹20k</span><span>₹30k</span></div></div>
-          <div class="ctrl"><label>Electricity <span class="val">₹<span id="v_elec">7</span>k</span></label><input type="range" id="elec" min="6000" max="8000" step="500" value="7000"><div class="slabnote"><span>₹6k</span><span>₹8k</span></div></div>
-          <div class="ctrl"><label>Marketing spend (we run it) <span class="val">₹<span id="v_mkt">17</span>k</span></label><input type="range" id="mkt" min="15000" max="20000" step="1000" value="17000"><div class="slabnote"><span>₹15k</span><span>₹20k → +5% revenue</span></div></div>
-        </div>
+        <p class="ph">Tap − / + to set your volumes. GST-inclusive rates shown.</p>
+        <div class="fg-title">Cleaning — you keep the full bill</div>
+        <div class="srow first"><div class="srow-top"><span class="sname">Shoe / sneaker cleaning</span><span class="rate">₹799 / pair</span></div><div class="stepper" data-k="shoeDay"><button class="rnd minus" type="button" aria-label="Decrease Shoe / sneaker cleaning">−</button><div class="stpval"><b id="v_shoeDay">12</b><small>per day</small></div><button class="rnd plus" type="button" aria-label="Increase Shoe / sneaker cleaning">+</button></div></div>
+        <div class="srow"><div class="srow-top"><span class="sname">Bag cleaning</span><span class="rate">₹999 / bag</span></div><div class="stepper" data-k="bagClean"><button class="rnd minus" type="button" aria-label="Decrease Bag cleaning">−</button><div class="stpval"><b id="v_bagClean">20</b><small>per month</small></div><button class="rnd plus" type="button" aria-label="Increase Bag cleaning">+</button></div></div>
+        <div class="srow"><div class="srow-top"><span class="sname">Jacket cleaning</span><span class="rate">₹1,400 / jacket</span></div><div class="stepper" data-k="jacket"><button class="rnd minus" type="button" aria-label="Decrease Jacket cleaning">−</button><div class="stpval"><b id="v_jacket">8</b><small>per month</small></div><button class="rnd plus" type="button" aria-label="Increase Jacket cleaning">+</button></div></div>
+        <div class="fg-title">Restoration & deep care — 35% store share*</div>
+        <div class="srow first"><div class="srow-top"><span class="sname">Sneaker repair / restoration</span><span class="rate">₹2,200 / pair</span></div><div class="stepper" data-k="sneakRes"><button class="rnd minus" type="button" aria-label="Decrease Sneaker repair / restoration">−</button><div class="stpval"><b id="v_sneakRes">15</b><small>per month</small></div><button class="rnd plus" type="button" aria-label="Increase Sneaker repair / restoration">+</button></div></div>
+        <div class="srow"><div class="srow-top"><span class="sname">Bag restoration</span><span class="rate">₹5,000 / bag</span></div><div class="stepper" data-k="bagRes"><button class="rnd minus" type="button" aria-label="Decrease Bag restoration">−</button><div class="stpval"><b id="v_bagRes">4</b><small>per month</small></div><button class="rnd plus" type="button" aria-label="Increase Bag restoration">+</button></div></div>
+        <div class="srow"><div class="srow-top"><span class="sname">Sofa cleaning</span><span class="rate">₹3,000 / 3-seater</span></div><div class="stepper" data-k="sofa"><button class="rnd minus" type="button" aria-label="Decrease Sofa cleaning">−</button><div class="stpval"><b id="v_sofa">6</b><small>per month</small></div><button class="rnd plus" type="button" aria-label="Increase Sofa cleaning">+</button></div></div>
+        <div class="srow"><div class="srow-top"><span class="sname">Car interior cleaning</span><span class="rate">₹4,000 / order</span></div><div class="stepper" data-k="car"><button class="rnd minus" type="button" aria-label="Decrease Car interior cleaning">−</button><div class="stpval"><b id="v_car">4</b><small>per month</small></div><button class="rnd plus" type="button" aria-label="Increase Car interior cleaning">+</button></div></div>
+        <div class="fg-title">Growth assumption</div>
+        <div class="srow first"><div class="srow-top"><span class="sname">Month-on-month revenue growth</span><span class="rate">compounding</span></div><div class="stepper" data-k="growth"><button class="rnd minus" type="button" aria-label="Decrease Month-on-month revenue growth">−</button><div class="stpval"><b id="v_growth">6</b><small>% / mo</small></div><button class="rnd plus" type="button" aria-label="Increase Month-on-month revenue growth">+</button></div></div>
       </div>
 
       <div class="panel reveal">
@@ -422,8 +454,22 @@
           <summary>See the month-1 breakdown</summary>
           <table class="pnl-table" id="pnl"></table>
         </details>
-        <p class="disclaimer">*Restoration, sofa & car-interior services are fulfilled with the central hub, which takes a 65% revenue share — the store keeps 35% (after GST). Cleaning (shoe, bag, jacket) is kept in full. Operating fee 15% of the store's net revenue; no royalty. Staff: base ₹50k team covers up to 20 pairs/day cleaning + ~30 bags/mo; +₹15k staff per extra 10 pairs/day. Pickup/drop (₹150/round-trip order) is charged to the customer — revenue-neutral. Software ₹20k/yr. Illustrative projection on company assumptions — not a guarantee of earnings.</p>
+        <p class="disclaimer">*Restoration, sofa & car-interior jobs run through the central hub (65% hub / 35% store, after GST); cleaning is kept in full. 15% operating fee, no royalty. Costs use the recommended monthly figures below (staff scales with volume; pickup/drop is customer-paid). Illustrative projection on company assumptions — not a guarantee of earnings.</p>
       </div>
+    </div>
+
+    <div class="panel costcard reveal">
+      <h3>Recommended monthly running costs</h3>
+      <p class="ph">What the projection above assumes — typical for a Cuira studio, and managed for you.</p>
+      <table class="cost-table">
+        <tr><td>Rent<span class="sub">Slab ₹20k–30k by location</span></td><td>₹25,000</td></tr>
+        <tr><td>Electricity<span class="sub">Typically ₹6k–8k</span></td><td>₹7,000</td></tr>
+        <tr><td>Staff<span class="sub">Base team; +₹15k per extra 10 pairs/day</span></td><td>from ₹50,000</td></tr>
+        <tr><td>Marketing<span class="sub">We run it on your behalf</span></td><td>₹20,000</td></tr>
+        <tr><td>Software<span class="sub">₹20,000 / year</span></td><td>₹1,667</td></tr>
+        <tr><td>Pickup &amp; drop<span class="sub">₹150/round-trip — charged to customer</span></td><td>₹0</td></tr>
+      </table>
+      <div class="cost-setup">One-time to open: <b>₹3L</b> franchise fee · <b>₹4.5L</b> machines · <b>₹1.5L</b> setup — <b>from ₹10 lakh</b> all-in.</div>
     </div>
   </div>
 </section>
@@ -645,9 +691,9 @@
   var INVEST=900000;
   var SOFT_MO=20000/12;
 
-  var ids=['shoeDay','bagClean','jacket','sneakRes','bagRes','sofa','car','growth','rent','elec','mkt'];
-  var el={};
-  ids.forEach(function(id){el[id]=document.getElementById(id);});
+  var STEP={shoeDay:{min:0,max:40,step:1},bagClean:{min:0,max:120,step:2},jacket:{min:0,max:80,step:1},sneakRes:{min:0,max:120,step:1},bagRes:{min:0,max:60,step:1},sofa:{min:0,max:60,step:1},car:{min:0,max:40,step:1},growth:{min:0,max:12,step:1}};
+  var V={shoeDay:12,bagClean:20,jacket:8,sneakRes:15,bagRes:4,sofa:6,car:4,growth:6};
+  var RENT=25000, ELEC=7000, MKT=20000;
 
   function inr(n){n=Math.round(n);return '₹'+n.toLocaleString('en-IN');}
   function short(n){return n>=100000?('₹'+(n/100000).toFixed(1)+'L'):('₹'+Math.round(n/1000)+'k');}
@@ -655,26 +701,23 @@
   function staffCost(d){var b=50000;if(d>20)b+=Math.ceil((d-20)/10)*15000;return b;}
 
   function compute(){
-    var shoeDay=+el.shoeDay.value, shoesMo=shoeDay*30;
-    var bagClean=+el.bagClean.value, jacket=+el.jacket.value;
-    var sneakRes=+el.sneakRes.value, bagRes=+el.bagRes.value, sofa=+el.sofa.value, car=+el.car.value;
-    var growth=+el.growth.value/100, rent=+el.rent.value, elec=+el.elec.value, mkt=+el.mkt.value;
-    var grossClean = shoesMo*RATE.shoe + bagClean*RATE.bagClean + jacket*RATE.jacket;
-    var grossHub   = sneakRes*RATE.sneakRes + bagRes*RATE.bagRes + sofa*RATE.sofa + car*RATE.car;
+    var shoesMo=V.shoeDay*30;
+    var grossClean = shoesMo*RATE.shoe + V.bagClean*RATE.bagClean + V.jacket*RATE.jacket;
+    var grossHub   = V.sneakRes*RATE.sneakRes + V.bagRes*RATE.bagRes + V.sofa*RATE.sofa + V.car*RATE.car;
     var cleanEx = grossClean/GST, hubEx = grossHub/GST;
     var storeHubShare = hubEx*0.35, hubTakes = hubEx*0.65;
     var storeRev = cleanEx + storeHubShare;
-    var staff = staffCost(shoeDay);
-    var orders = Math.ceil((shoesMo + sneakRes + bagClean + bagRes + jacket)/2);
-    var uplift = Math.max(0,(mkt-15000)/5000)*0.05;
-    var fixed = rent+elec+staff+mkt+SOFT_MO;
-    var rev1 = storeRev*(1+uplift);
+    var staff = staffCost(V.shoeDay);
+    var orders = Math.ceil((shoesMo + V.sneakRes + V.bagClean + V.bagRes + V.jacket)/2);
+    var growth=V.growth/100;
+    var fixed = RENT+ELEC+staff+MKT+SOFT_MO;
+    var rev1 = storeRev;
     var opFee1 = rev1*0.15;
     var profit1 = rev1 - opFee1 - fixed;
     var margin1 = rev1>0 ? (profit1/rev1*100) : 0;
     var revSeries=[], profitSeries=[], cum=0, payback=null, yearProfit=0;
     for(var m=1;m<=12;m++){
-      var factor=Math.pow(1+growth,m-1)*(1+uplift);
+      var factor=Math.pow(1+growth,m-1);
       var rev=storeRev*factor;
       var pr=rev - rev*0.15 - fixed;
       revSeries.push(rev); profitSeries.push(pr);
@@ -684,7 +727,7 @@
     return {rev1:rev1,profit1:profit1,margin1:margin1,revSeries:revSeries,profitSeries:profitSeries,
       yearProfit:yearProfit,avgMo:yearProfit/12,payback:payback,
       breakdown:{grossClean:grossClean,grossHub:grossHub,cleanEx:cleanEx,hubEx:hubEx,hubTakes:hubTakes,
-        storeRev:rev1,opFee:opFee1,rent:rent,elec:elec,staff:staff,orders:orders,mkt:mkt,soft:SOFT_MO,profit1:profit1}};
+        storeRev:rev1,opFee:opFee1,rent:RENT,elec:ELEC,staff:staff,orders:orders,mkt:MKT,soft:SOFT_MO,profit1:profit1}};
   }
 
   function drawChart(r){
@@ -723,27 +766,25 @@
     return g;
   }
 
+  function pbText(r){return (r.payback===null||r.avgMo<=0)?'12 mo+':((r.payback<1?'<1':r.payback.toFixed(1))+' mo');}
   function render(){
-    document.getElementById('v_shoeDay').textContent=el.shoeDay.value;
-    document.getElementById('v_bagClean').textContent=el.bagClean.value;
-    document.getElementById('v_jacket').textContent=el.jacket.value;
-    document.getElementById('v_sneakRes').textContent=el.sneakRes.value;
-    document.getElementById('v_bagRes').textContent=el.bagRes.value;
-    document.getElementById('v_sofa').textContent=el.sofa.value;
-    document.getElementById('v_car').textContent=el.car.value;
-    document.getElementById('v_growth').textContent=el.growth.value;
-    document.getElementById('v_rent').textContent=Math.round(el.rent.value/1000);
-    document.getElementById('v_elec').textContent=(el.elec.value/1000);
-    document.getElementById('v_mkt').textContent=Math.round(el.mkt.value/1000);
-    document.getElementById('chart_growth').textContent='+'+el.growth.value+'%/mo';
-    ids.forEach(function(id){paintRange(el[id]);});
+    for(var k in STEP){var e=document.getElementById('v_'+k);if(e)e.textContent=V[k];}
+    document.getElementById('chart_growth').textContent='+'+V.growth+'%/mo';
+    document.querySelectorAll('.stepper').forEach(function(st){
+      var k=st.getAttribute('data-k'),c=STEP[k];
+      st.querySelector('.minus').disabled=V[k]<=c.min;
+      st.querySelector('.plus').disabled=V[k]>=c.max;
+    });
     var r=compute();
+    var pb=pbText(r), mg=Math.round(r.margin1)+'%';
     document.getElementById('k_profit').textContent=inr(r.avgMo);
     document.getElementById('k_rev').textContent=inr(r.rev1);
-    document.getElementById('k_margin').textContent=Math.round(r.margin1)+'%';
+    document.getElementById('k_margin').textContent=mg;
     document.getElementById('k_year').textContent=inr(r.yearProfit);
-    var pb=document.getElementById('k_payback');
-    pb.textContent=(r.payback===null||r.avgMo<=0)?'12 mo+':((r.payback<1?'<1':r.payback.toFixed(1))+' mo');
+    document.getElementById('k_payback').textContent=pb;
+    document.getElementById('lb_profit').textContent=short(r.avgMo);
+    document.getElementById('lb_payback').textContent=pb;
+    document.getElementById('lb_margin').textContent=mg;
     drawChart(r);
     var b=r.breakdown;
     var rows=[
@@ -763,7 +804,12 @@
     ];
     document.getElementById('pnl').innerHTML=rows.map(function(row){return '<tr class="'+(row[2]||'')+'"><td>'+row[0]+'</td><td>'+row[1]+'</td></tr>';}).join('');
   }
-  ids.forEach(function(id){el[id].addEventListener('input',render);});
+  function setVal(k,dir){var c=STEP[k];var nv=V[k]+dir*c.step;nv=Math.max(c.min,Math.min(c.max,nv));if(nv!==V[k]){V[k]=nv;render();}}
+  document.querySelectorAll('.stepper').forEach(function(st){
+    var k=st.getAttribute('data-k');
+    st.querySelector('.minus').addEventListener('click',function(){setVal(k,-1);});
+    st.querySelector('.plus').addEventListener('click',function(){setVal(k,1);});
+  });
   render();
 
   /* ---- TERRITORY MAP (real Delhi districts) ---- */
