@@ -36,13 +36,24 @@
 
   /* PHOTOS */
   .photo{background-size:cover;background-position:center;border-radius:20px;box-shadow:var(--shadow-sm)}
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:6px 0 44px}
-  @media(max-width:780px){.gallery{grid-template-columns:1fr 1fr}}
-  .gallery .photo{min-height:220px}
-  .p1{background-image:url("img/sneaker.webp"),linear-gradient(135deg,#2E6CA4,#A9C6DE)}
-  .p2{background-image:url("img/handbag.webp"),linear-gradient(135deg,#1F4E79,#D9C7A1)}
-  .p3{background-image:url("img/bench.webp"),linear-gradient(135deg,#6FA3C7,#EADFC9)}
-  .p4{background-image:url("img/car.webp"),linear-gradient(135deg,#13283B,#2E6CA4)}
+  /* BEFORE / AFTER WIPE CARDS (Cuira's own work) */
+  .ba-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px}
+  .ba-head h3{font-size:1.15rem}
+  .ba-head span{font-size:.78rem;color:var(--ink-soft);font-weight:600}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 0 44px}
+  @media(max-width:780px){.gallery{grid-template-columns:1fr 1fr;gap:10px;padding-bottom:28px}}
+  .ba{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);background:#0b1a29;border:1px solid var(--line)}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .ba .bef{animation:baWipe 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+  .ba .bar{position:absolute;top:0;bottom:0;width:2px;background:var(--gold-lt);box-shadow:0 0 10px rgba(230,212,166,.9);animation:baBar 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+  .ba .bar::after{content:"";position:absolute;top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--gold-lt);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  @keyframes baWipe{0%,12%{clip-path:inset(0 0 0 0)}48%,62%{clip-path:inset(0 100% 0 0)}98%,100%{clip-path:inset(0 0 0 0)}}
+  @keyframes baBar{0%,12%{left:100%}48%,62%{left:0%}98%,100%{left:100%}}
+  .ba .tag{position:absolute;bottom:8px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(6,18,31,.78);color:var(--gold-lt);border:1px solid rgba(201,168,105,.4)}
+  .ba .tag.l{left:8px}.ba .tag.r{right:8px}
+  .ba .cap{position:absolute;top:8px;left:8px;font-size:.66rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(6,18,31,.78);color:#fff}
+  @media(max-width:600px){.ba .tag{font-size:.52rem;padding:3px 7px;bottom:6px}.ba .tag.l{left:6px}.ba .tag.r{right:6px}.ba .cap{font-size:.56rem;padding:3px 7px;top:6px;left:6px}.ba .bar::after{width:16px;height:16px;margin:-8px 0 0 -8px}}
+  @media(prefers-reduced-motion:reduce){.ba .bef{animation:none;clip-path:inset(0 50% 0 0)}.ba .bar{animation:none;left:50%}}
   .hero-pic{min-height:170px;margin-bottom:18px;background-image:url("img/workbench.webp"),linear-gradient(135deg,#2E6CA4,#A9C6DE)}
   .wide-photo{min-height:260px;margin:4px 0 32px;background-image:url("img/studio.webp"),linear-gradient(135deg,#13283B,#2E6CA4)}
 
@@ -386,14 +397,15 @@
   </div>
 </header>
 
-<!-- STUDIO PHOTOS -->
+<!-- BEFORE / AFTER -->
 <section style="padding:0">
   <div class="wrap">
+    <div class="ba-head reveal"><h3>Real Cuira work — before &amp; after</h3><span>Watch it transform</span></div>
     <div class="gallery reveal">
-      <div class="photo p1" role="img" aria-label="Sneaker cleaning and care"></div>
-      <div class="photo p2" role="img" aria-label="Luxury handbag restoration"></div>
-      <div class="photo p3" role="img" aria-label="Leather craft at the bench"></div>
-      <div class="photo p4" role="img" aria-label="Luxury car interior care"></div>
+      <div class="ba" style="--d:0s" role="img" aria-label="Sneaker clean: before and after restoration"><img src="img/ba1-after.webp" alt="" loading="lazy" decoding="async"><img class="bef" src="img/ba1-before.webp" alt="" loading="lazy" decoding="async"><span class="bar"></span><span class="cap">Sneaker clean</span><span class="tag l">Before</span><span class="tag r">After</span></div>
+      <div class="ba" style="--d:-1.7s" role="img" aria-label="Leather tote: before and after restoration"><img src="img/ba2-after.webp" alt="" loading="lazy" decoding="async"><img class="bef" src="img/ba2-before.webp" alt="" loading="lazy" decoding="async"><span class="bar"></span><span class="cap">Leather tote</span><span class="tag l">Before</span><span class="tag r">After</span></div>
+      <div class="ba" style="--d:-3.4s" role="img" aria-label="Mould removal: before and after restoration"><img src="img/ba3-after.webp" alt="" loading="lazy" decoding="async"><img class="bef" src="img/ba3-before.webp" alt="" loading="lazy" decoding="async"><span class="bar"></span><span class="cap">Mould removal</span><span class="tag l">Before</span><span class="tag r">After</span></div>
+      <div class="ba" style="--d:-5.1s" role="img" aria-label="Sneaker restore: before and after restoration"><img src="img/ba4-after.webp" alt="" loading="lazy" decoding="async"><img class="bef" src="img/ba4-before.webp" alt="" loading="lazy" decoding="async"><span class="bar"></span><span class="cap">Sneaker restore</span><span class="tag l">Before</span><span class="tag r">After</span></div>
     </div>
   </div>
 </section>
