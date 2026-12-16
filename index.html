@@ -254,6 +254,22 @@
   .cost-table td .sub{display:block;font-size:.72rem;color:#9aa7b4;font-weight:400;font-family:'Plus Jakarta Sans';margin-top:2px}
   .cost-setup{margin-top:16px;background:rgba(201,168,105,.08);border:1px solid rgba(201,168,105,.22);border-radius:14px;padding:14px 16px;font-size:.9rem;color:var(--ink-soft)}
   .cost-setup b{color:var(--gold-lt)}
+  /* COMPACT CARDS ON PHONES — keep sections short */
+  @media(max-width:600px){
+    section{padding:44px 0}
+    .sec-head{margin-bottom:24px}
+    .sec-head h2{font-size:1.7rem}
+    .sec-head p{font-size:.98rem}
+    .feat-grid,.why-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .feat,.why{padding:14px;border-radius:16px}
+    .feat .ic{width:36px;height:36px;border-radius:11px;font-size:1.15rem;margin-bottom:8px}
+    .feat h4,.why h4{font-size:.98rem;margin-bottom:3px;line-height:1.15}
+    .feat p,.why p{font-size:.8rem;line-height:1.35}
+    .why .num{width:28px;height:28px;border-radius:9px;font-size:.95rem;margin-bottom:8px}
+    .wide-photo{min-height:150px;margin-bottom:18px}
+    .alert{padding:12px 14px;margin-bottom:18px}
+    .alert p{font-size:.85rem}
+  }
   /* value flash when a result changes */
   @keyframes valflash{0%{color:#fff;text-shadow:0 0 12px rgba(230,212,166,.8)}100%{text-shadow:0 0 0 rgba(230,212,166,0)}}
   .flash{animation:valflash .5s ease-out}
@@ -391,12 +407,12 @@
       <p>Six years of real restoration — the craft, chemicals, standards and central hub your studio plugs into from day one.</p>
     </div>
     <div class="feat-grid">
-      <div class="feat reveal"><div class="ic">🗓️</div><h4>6 years at the bench</h4><p>Half a decade perfecting the craft.</p></div>
-      <div class="feat reveal"><div class="ic">🏠</div><h4>Flagship atelier in Gurugram</h4><p>A real, running studio — not a slide deck.</p></div>
-      <div class="feat reveal"><div class="ic">🧴</div><h4>Imported chemicals & tools</h4><p>Best imported finishes — never local substitutes.</p></div>
+      <div class="feat reveal"><div class="ic">🗓️</div><h4>6 years' craft</h4><p>Half a decade at the bench.</p></div>
+      <div class="feat reveal"><div class="ic">🏠</div><h4>Gurugram flagship</h4><p>A real, running studio — not a slide deck.</p></div>
+      <div class="feat reveal"><div class="ic">🧴</div><h4>Imported chemicals</h4><p>Best imported finishes.</p></div>
       <div class="feat reveal"><div class="ic">🏭</div><h4>A live central hub</h4><p>One workshop powers every studio.</p></div>
-      <div class="feat reveal"><div class="ic">📋</div><h4>Proven SOPs & training</h4><p>Documented processes, hands-on training.</p></div>
-      <div class="feat reveal"><div class="ic">🌐</div><h4>An established brand</h4><p>Live at <a href="https://thecuira.com" target="_blank" rel="noopener" style="color:var(--gold-lt);font-weight:700">thecuira.com</a> — serving Delhi-NCR today.</p></div>
+      <div class="feat reveal"><div class="ic">📋</div><h4>Proven SOPs</h4><p>Documented, trained.</p></div>
+      <div class="feat reveal"><div class="ic">🌐</div><h4>Established brand</h4><p>Live at <a href="https://thecuira.com" target="_blank" rel="noopener" style="color:var(--gold-lt);font-weight:700">thecuira.com</a> · serving Delhi-NCR.</p></div>
     </div>
     <div class="alert reveal" style="margin-top:28px;margin-bottom:0">
       <span class="ai">👀</span>
